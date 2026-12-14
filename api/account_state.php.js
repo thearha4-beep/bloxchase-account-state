@@ -1,6 +1,14 @@
 export default function handler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "https://bloxchase.com");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
   if (req.method !== "GET") {
-    res.setHeader("Allow", "GET");
+    res.setHeader("Allow", "GET, OPTIONS");
     res.setHeader("Cache-Control", "no-store, private, max-age=0");
     res.setHeader("X-Content-Type-Options", "nosniff");
     return res.status(405).json({ error: "Method Not Allowed" });
