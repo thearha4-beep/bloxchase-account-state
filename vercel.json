@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/account_state.php",
+      "destination": "/api/account_state.php.js"
+    }
+  ]
+}
